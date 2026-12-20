@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Horizon Running | Personal Running Coaching with Coach Cameron Stober</title>
+<meta name="claude:search" content="A one-page website for a personal running coaching business. Visitors read about the coach, what monthly coaching includes and costs, testimonials and FAQs, then email to book a free consultation. Dark navy and sunset-orange sports branding with bold condensed italic headlines. A small-business landing page or coach website.">
+
+<meta name="description" content="Personalized running coaching for every level, from your first 5K to a Boston qualifier. Custom weekly training plans from former NCAA coach Cameron Stober. Free consultation.">
+<meta property="og:title" content="Horizon Running | Personal Running Coaching">
+<meta property="og:description" content="Custom training plans, unlimited communication and real accountability, from 800m to the marathon.">
+<meta property="og:image" content="img/logo.jpg">
+<meta name="theme-color" content="#17212b">
+<link rel="icon" href="img/emblem.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#17212b; --navy-2:#1f2c39; --navy-3:#2a3a4a;
+    --ink:#1b2530; --muted:#5b6876; --line:#e6e1da; --paper:#fbf8f4; --white:#fff;
+    --sun-1:#ffc23a; --sun-2:#f7931e; --sun-3:#e8501a;
+    --grad:linear-gradient(135deg,var(--sun-1) 0%,var(--sun-2) 45%,var(--sun-3) 100%);
+    --radius:16px; --max:1160px;
+    --display:'Barlow Condensed',system-ui,sans-serif;
+    --body:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  body{margin:0;font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:var(--display);line-height:1.02;margin:0;letter-spacing:.2px}
+  h2{font-size:clamp(38px,5vw,56px);font-weight:800;font-style:italic;text-transform:uppercase}
+  .eyebrow{display:inline-block;font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--sun-3);margin-bottom:14px}
+  .lead{font-size:19px;color:var(--muted);max-width:640px}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;transition:transform .15s ease,box-shadow .15s ease,background .15s}
+  .btn-primary{background:var(--grad);color:#1a1206;box-shadow:0 10px 30px -10px rgba(232,80,26,.65)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 34px -10px rgba(232,80,26,.8)}
+  .btn-ghost{color:#fff;border:1.5px solid rgba(255,255,255,.35)}
+  .btn-ghost:hover{background:rgba(255,255,255,.08)}
+  .btn svg{width:18px;height:18px}
+
+  /* NAV */
+  header{position:sticky;top:0;z-index:50;background:rgba(23,33,43,.92);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+  .brand img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+  .brand span{font-family:var(--display);font-weight:800;font-style:italic;font-size:24px;letter-spacing:.5px;text-transform:uppercase}
+  .brand b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .links{display:flex;align-items:center;gap:30px}
+  .links a{color:rgba(255,255,255,.8);text-decoration:none;font-size:15px;font-weight:500}
+  .links a:hover{color:#fff}
+  .links .btn{padding:10px 20px;font-size:15px;color:#1a1206}
+  .menu-btn{display:none;background:none;border:0;color:#fff;cursor:pointer;padding:8px}
+  .menu-btn svg{width:28px;height:28px}
+
+  /* HERO */
+  .hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;right:-12%;top:-30%;width:780px;height:780px;border-radius:50%;background:radial-gradient(circle,rgba(247,147,30,.32) 0%,rgba(232,80,26,.12) 40%,transparent 68%);pointer-events:none}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;padding-block:96px 110px;position:relative}
+  .hero h1{font-size:clamp(52px,7.4vw,96px);font-weight:800;font-style:italic;text-transform:uppercase}
+  .hero h1 em{font-style:italic;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:6px}
+  .hero p{font-size:19px;color:rgba(255,255,255,.75);max-width:560px;margin:26px 0 36px}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-art{position:relative}
+  .hero-art img{width:100%;border-radius:24px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
+  .hero-badge{position:absolute;left:-26px;bottom:34px;background:#fff;color:var(--ink);border-radius:14px;padding:14px 18px;box-shadow:0 20px 40px -14px rgba(0,0,0,.5);display:flex;gap:12px;align-items:center}
+  .hero-badge .dot{width:40px;height:40px;border-radius:50%;background:var(--grad);display:grid;place-items:center;color:#1a1206;font-weight:800;font-family:var(--display);font-size:20px}
+  .hero-badge small{display:block;color:var(--muted);font-size:12.5px;line-height:1.2}
+  .hero-badge strong{font-size:15px;line-height:1.2}
+  .ridge{position:absolute;left:0;right:0;bottom:-1px;height:70px;color:var(--paper)}
+
+  /* STATS */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);margin-top:-40px;position:relative;z-index:2;box-shadow:0 20px 50px -30px rgba(23,33,43,.35)}
+  .stat{padding:28px 24px;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:0}
+  .stat b{display:block;font-family:var(--display);font-size:44px;font-weight:800;font-style:italic;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat span{color:var(--muted);font-size:14.5px;line-height:1.4;display:block;margin-top:8px}
+
+  section{padding:110px 0}
+
+  /* WHY */
+  .why{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+  .why p{color:var(--muted);margin:0 0 18px}
+  .factors{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .factor{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+  .factor h3{font-size:24px;font-weight:700;text-transform:uppercase;margin-bottom:4px}
+  .factor p{margin:0;font-size:15px;color:var(--muted);line-height:1.5}
+  .factor .ic{width:36px;height:36px;border-radius:10px;background:rgba(247,147,30,.14);color:var(--sun-3);display:grid;place-items:center;margin-bottom:12px}
+  .factor .ic svg{width:20px;height:20px}
+
+  /* COACH */
+  .coach{background:var(--navy);color:#fff}
+  .coach-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:center}
+  .coach-photo{position:relative}
+  .coach-photo img{border-radius:22px;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top}
+  .coach-photo::after{content:"";position:absolute;inset:18px -18px -18px 18px;border:2px solid var(--sun-2);border-radius:22px;z-index:-1}
+  .coach-photo{z-index:0}
+  .coach p{color:rgba(255,255,255,.76)}
+  .coach .eyebrow{color:var(--sun-1)}
+  .creds{list-style:none;padding:0;margin:26px 0 32px;display:grid;gap:12px}
+  .creds li{display:flex;gap:12px;align-items:flex-start;color:rgba(255,255,255,.88)}
+  .creds li::before{content:"";flex:0 0 8px;height:8px;margin-top:9px;border-radius:50%;background:var(--grad)}
+  .pillars{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+  .pillar{background:var(--navy-2);border:1px solid var(--navy-3);border-radius:14px;padding:22px}
+  .pillar h3{font-size:28px;font-style:italic;font-weight:800;text-transform:uppercase;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+  .pillar p{margin:6px 0 0;font-size:15px;line-height:1.55}
+
+  .letter p{color:var(--muted);margin:22px 0 0}
+  .letter .sig{font-family:var(--display);font-style:italic;font-weight:700;font-size:24px;color:var(--ink)}
+  .coach-photos{display:grid;gap:28px;align-content:start}
+  .coach-photos .family{border-radius:18px;width:72%;justify-self:end;aspect-ratio:3/4;object-fit:cover;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+  .coach-grid{align-items:start!important}
+  .bio p{margin:0 0 16px}
+  .coach .creds{margin:24px 0 26px}
+  .champs{background:#fff}
+  .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+  .gallery figure{margin:0;border-radius:var(--radius);overflow:hidden;background:var(--navy);position:relative}
+  .gallery img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .5s ease}
+  .gallery figure:hover img{transform:scale(1.03)}
+  .gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 20px 16px;color:#fff;font-weight:600;font-size:15px;background:linear-gradient(to top,rgba(10,16,22,.85),transparent)}
+  @media (max-width:760px){.gallery{grid-template-columns:1fr}.coach-photos .family{width:100%}}
+
+  /* COACHING */
+  .head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:50px;flex-wrap:wrap}
+  .coaching-grid{display:grid;grid-template-columns:1.45fr .9fr;gap:28px;align-items:stretch}
+  .includes{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:18px 28px;align-content:start}
+  .includes h3{grid-column:1/-1;font-size:28px;font-weight:700;text-transform:uppercase;margin-bottom:6px}
+  .inc{display:flex;gap:12px;align-items:flex-start;font-weight:500;font-size:16px}
+  .inc svg{flex:0 0 22px;width:22px;height:22px;color:var(--sun-3);margin-top:2px}
+  .price{background:var(--navy);color:#fff;border-radius:var(--radius);padding:36px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+  .price::before{content:"";position:absolute;right:-90px;top:-90px;width:240px;height:240px;border-radius:50%;background:var(--grad);opacity:.22}
+  .price .tag{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--sun-1)}
+  .price .amt{font-family:var(--display);font-size:84px;font-weight:800;font-style:italic;line-height:1;margin:14px 0 4px}
+  .price .amt small{font-size:26px;font-weight:600;color:rgba(255,255,255,.6);font-style:normal;margin-left:4px}
+  .price p{color:rgba(255,255,255,.72);font-size:15.5px;margin:10px 0}
+  .price ul{list-style:none;padding:0;margin:14px 0 28px;display:grid;gap:10px;font-size:15px}
+  .price li{display:flex;gap:10px;color:rgba(255,255,255,.88)}
+  .price li::before{content:"✓";color:var(--sun-1);font-weight:700}
+  .price .btn{margin-top:auto;justify-content:center}
+  .distances{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+  .distances span{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:14px}
+
+  /* TESTIMONIALS */
+  .testis{background:#f3ede5}
+  .t-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px}
+  .t-ctrl{display:flex;gap:10px}
+  .t-btn{width:48px;height:48px;border-radius:50%;border:1.5px solid #d9cfc2;background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .15s,color .15s}
+  .t-btn:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .t-btn:focus-visible,.t-track:focus-visible{outline:3px solid var(--sun-2);outline-offset:3px}
+  .t-btn svg{width:20px;height:20px}
+  .t-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 28px)/2);gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:6px;scrollbar-width:none;border-radius:var(--radius);align-items:start}
+  .t-track::-webkit-scrollbar{display:none}
+  .t{margin:0;background:#fff;border-radius:var(--radius);padding:36px 38px;border:1px solid var(--line);scroll-snap-align:start;display:flex;flex-direction:column;min-width:0}
+  .t .q{font-family:var(--display);font-size:110px;line-height:.6;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;height:46px}
+  .t blockquote{margin:0 0 24px;font-size:17px;line-height:1.7;flex:1}
+  .t .who{display:flex;align-items:center;gap:14px}
+  .t .av{width:44px;height:44px;border-radius:50%;background:var(--navy);color:var(--sun-1);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:20px}
+  .t-dots{display:flex;justify-content:center;gap:8px;margin-top:26px}
+  .t-dots button{width:9px;height:9px;padding:0;border-radius:99px;border:0;background:#d4c8b9;cursor:pointer;transition:width .3s,background .3s}
+  .t-dots button.on{width:28px;background:var(--sun-3)}
+
+  /* FAQ */
+  .faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px}
+  details{border-bottom:1px solid var(--line);padding:6px 0}
+  details:first-child{border-top:1px solid var(--line)}
+  summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;font-weight:600;font-size:18.5px}
+  summary::-webkit-details-marker{display:none}
+  summary .pm{flex:0 0 30px;height:30px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;transition:transform .2s,background .2s}
+  summary .pm svg{width:14px;height:14px}
+  details[open] summary .pm{transform:rotate(45deg);background:var(--navy);color:#fff;border-color:var(--navy)}
+  details p{margin:0 0 22px;color:var(--muted);max-width:640px}
+  details a{color:var(--sun-3);font-weight:600}
+
+  /* CTA */
+  .cta{background:var(--navy);color:#fff;text-align:center;position:relative;overflow:hidden;padding:110px 0 200px}
+  .cta::before{content:"";position:absolute;left:50%;bottom:-640px;transform:translateX(-50%);width:900px;height:900px;border-radius:50%;background:var(--grad);opacity:.85}
+  .cta::after{content:"";position:absolute;inset:auto 0 0 0;height:90px;background:linear-gradient(to top,rgba(23,33,43,.9),transparent)}
+  .cta .wrap{position:relative;z-index:1}
+  .cta h2{font-size:clamp(44px,6.5vw,82px)}
+  .cta p{color:rgba(255,255,255,.75);font-size:19px;max-width:620px;margin:22px auto 36px}
+  .cta .mail{display:block;margin-top:18px;color:rgba(255,255,255,.8);font-size:15px}
+
+  footer{background:#111921;color:rgba(255,255,255,.6);font-size:14.5px;padding:44px 0}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+  .foot nav{display:flex;gap:22px;flex-wrap:wrap}
+  .foot a{text-decoration:none}
+  .foot a:hover{color:#fff}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+  @media (max-width:960px){
+    .hero-grid,.why,.coach-grid,.coaching-grid,.faq-grid{grid-template-columns:1fr}
+    .t-track{grid-auto-columns:100%}
+    .hero-grid{padding-block:56px 100px;gap:40px}
+    .hero-art{max-width:420px}
+    .hero-badge{left:12px;bottom:-22px}
+    .stat{padding:22px 18px}.stat b{font-size:36px}
+    .stats{grid-template-columns:1fr 1fr}
+    .stat:nth-child(2){border-right:0}
+    .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+    .coach-photo{max-width:380px}
+    .faq-grid{gap:30px}
+    section{padding:80px 0}
+  }
+  @media (max-width:760px){
+    .links{display:none;position:absolute;top:70px;left:0;right:0;background:var(--navy);flex-direction:column;align-items:flex-start;padding:20px 24px 28px;gap:18px;border-bottom:1px solid rgba(255,255,255,.08)}
+    .links.open{display:flex}
+    .menu-btn{display:block}
+    .includes,.factors,.pillars{grid-template-columns:1fr}
+    .includes,.price,.t{padding:28px}
+    .t-btn{width:44px;height:44px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Horizon Running home">
+      <img src="img/emblem.jpg" alt="">
+      <span>Horizon <b>Running</b></span>
+    </a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" onclick="const l=document.querySelector('.links');const o=l.classList.toggle('open');this.setAttribute('aria-expanded',o)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="links" onclick="if(event.target.tagName==='A'){this.classList.remove('open');document.querySelector('.menu-btn').setAttribute('aria-expanded','false')}">
+      <a href="#top">Home</a>
+      <a href="#coach">Coach Cameron Stober</a>
+      <a href="#coaching">Personal Coaching</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#faq">FAQs</a>
+      <a class="btn btn-primary" href="#contact">Free Consultation</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" style="padding:0">
+    <div class="wrap hero-grid">
+      <div class="reveal">
+        <span class="eyebrow" style="color:var(--sun-1)">Personal Running Coaching</span>
+        <h1>Put something on your horizon. <em>Chase it.</em></h1>
+        <p>A personal coaching service for runners of all experience and ability levels. Whether you want to complete your first 5K or qualify for Boston, a personalized training plan can help you accomplish your goals.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#contact">Book a free consultation
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-ghost" href="#coaching">See what's included</a>
+        </div>
+      </div>
+      <div class="hero-art reveal">
+        <img src="img/logo.jpg" alt="Horizon Running logo: two runners silhouetted against a sunset over the mountains">
+        <div class="hero-badge">
+          <div class="dot">10+</div>
+          <div><strong>Years as an NCAA coach</strong><small>Cross country / track and field</small></div>
+        </div>
+      </div>
+    </div>
+    <svg class="ridge" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 70V42l120-18 140 22 170-30 150 26 160-34 170 30 150-20 190 26 190-24V70z"/></svg>
+  </section>
+
+  <div class="wrap">
+    <div class="stats reveal">
+      <div class="stat"><b>20+</b><span>years of running experience</span></div>
+      <div class="stat"><b>~12</b><span>years coaching at North Greenville University</span></div>
+      <div class="stat"><b>2×</b><span>back-to-back women's cross country conference championships</span></div>
+      <div class="stat"><b>800m–26.2</b><span>race distances coached, 800 meters to the marathon</span></div>
+    </div>
+  </div>
+
+  <!-- HOME MESSAGE -->
+  <section id="about">
+    <div class="wrap why">
+      <div class="reveal">
+        <span class="eyebrow">Welcome to Horizon Running</span>
+        <h2>A training plan built for you.</h2>
+        <div class="letter">
+          <p>Horizon Running is a personal coaching service for runners of all experience and ability levels. Whether you are wanting to complete your first 5K or qualify for Boston, a personalized training plan can help you accomplish your goals.</p>
+          <p>There are plenty of free training plans available online, but none of them are specifically structured for YOU. Your running background, your lifestyle, your schedule, your ability, and your goals are all things that should be considered when it comes to the right training plan for you.</p>
+          <p>If you are looking for a coach that will structure a training plan specifically for you, provide support, and offer encouragement along the way, you've come to the right place. I would be happy to schedule a free consultation with you to discuss your running aspirations. No matter where you are in your running journey, you can put something on your horizon and chase after it!</p>
+          <p class="sig">&mdash; Coach Cameron Stober</p>
+        </div>
+      </div>
+      <div class="factors reveal">
+        <div class="factor"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div><h3>Your background</h3><p>Your running history and injury history shape where your plan starts.</p></div>
+        <div class="factor"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg></div><h3>Your lifestyle and schedule</h3><p>Work, family and personal obligations are built into your training.</p></div>
+        <div class="factor"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><h3>Your ability</h3><p>Workouts are set for where you are today and progressed from there.</p></div>
+        <div class="factor"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div><h3>Your goals</h3><p>Better health, a new personal best or a major marathon: your plan points at it.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COACH -->
+  <section class="coach" id="coach">
+    <div class="wrap coach-grid">
+      <div class="coach-photos reveal">
+        <div class="coach-photo"><img src="img/coach.jpg" alt="Coach Cameron Stober" loading="lazy"></div>
+        <img class="family" src="img/family.jpg" alt="Coach Cameron Stober with his family at the conference championship" loading="lazy">
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">Meet your coach</span>
+        <h2>Coach Cameron Stober</h2>
+        <ul class="creds">
+          <li>Running for over 20 years</li>
+          <li>10+ years as an NCAA cross country / track and field coach</li>
+          <li>Coached numerous conference champions, all-conference athletes and school record holders</li>
+          <li>NGU women's cross country: back-to-back conference championships in his last two seasons</li>
+        </ul>
+        <div class="bio">
+          <p>My name is Cameron Stober. I have been running for over 20 years and have 10+ years of experience as an NCAA Cross Country/Track and Field coach. My running journey began with cross country and track at Dorman High School. It continued in college where I ran cross country at North Greenville University. As I was finishing my master's degree, I began coaching cross country/track and field at NGU where I would remain for almost 12 years. During my last two cross country seasons at NGU the women's team won back-to-back conference championships. I had the privilege of coaching numerous conference champions, all-conference athletes, and school record holders.</p>
+          <p>Since stepping away from collegiate coaching, I have enjoyed training for and learning more about the half marathon and marathon. My running experience and coaching background have given me a solid understanding as to how to approach training for race distances from the 800 meters all the way up to the marathon.</p>
+          <p>My training approach is an individualistic one because every runner is different. I take many factors into consideration when structuring training: running background, injury history, personal goals, life schedule, personal obligations, etc. These things are essential when it comes to structuring an individual's training. My number one goal is to keep my clients injury free so that they are able to train consistently, enjoy running, and get to the starting line healthy. I take a conservative approach when it comes to building volume/mileage, especially for beginner runners or runners who have an extensive injury history. I value cross training and strength training as ways to prevent injury, stay healthy, and improve overall fitness.</p>
+          <p>For many years I have valued two universal principles when it comes to running: commitment and consistency.</p>
+        </div>
+        <div class="pillars">
+          <div class="pillar"><h3>Commitment</h3><p>My desire is to work with individuals that are committed to their running journey and goals. Whether that is improving their overall health, setting a new personal best, or qualifying for a major marathon, I'm all in when it comes to helping my clients reach their individual goals...whatever those goals might be. However, I do expect a level of commitment from clients as they work towards their goals.</p></div>
+          <div class="pillar"><h3>Consistency</h3><p>Secondly, and just as important, is consistency. Consistency with training is what ultimately leads to development as a runner. If you want to become the best runner that you can be, it requires daily consistency over a long period of time.</p></div>
+        </div>
+        <div class="bio" style="margin-top:22px">
+          <p>I am a believer that commitment and consistency go hand in hand, and that those are the two fundamental principles that will help you become a better runner.</p>
+          <p>I would love the opportunity to discuss your running aspirations with you. A free consultation will allow both of us to get a feel for whether Horizon Running would be a good fit for you.</p>
+        </div>
+        <a class="btn btn-primary" href="#contact" style="margin-top:12px">Schedule a free consultation</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAMPIONS -->
+  <section class="champs" id="champions">
+    <div class="wrap">
+      <div class="reveal" style="max-width:720px;margin-bottom:40px">
+        <span class="eyebrow">Conference champions</span>
+        <h2>Back-to-back conference champions</h2>
+        <p class="lead" style="margin-top:18px">During Coach Stober's last two cross country seasons at North Greenville University, the women's team won back-to-back conference championships.</p>
+      </div>
+      <div class="gallery reveal">
+        <figure class="g-big"><img src="img/champs-2024.jpg" alt="North Greenville women's cross country team with the 2024-25 Conference Carolinas championship banner and trophy" loading="lazy"><figcaption>2024&ndash;25 Conference Carolinas Women's Cross Country Champions</figcaption></figure>
+        <figure class="g-big"><img src="img/champs-2025-stage.jpg" alt="North Greenville women's cross country team on the podium with the 2025-26 Conference Carolinas championship banner" loading="lazy"><figcaption>2025&ndash;26 Conference Carolinas Women's Cross Country Champions</figcaption></figure>
+        <figure><img src="img/champs-2025-team.jpg" alt="North Greenville cross country team celebrating the 2025-26 conference championship with Coach Stober" loading="lazy"><figcaption>Celebrating the 2025&ndash;26 conference title</figcaption></figure>
+        <figure><img src="img/team-photo.jpg" alt="North Greenville cross country team photo with Coach Stober" loading="lazy"><figcaption>North Greenville cross country</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- COACHING -->
+  <section id="coaching">
+    <div class="wrap">
+      <div class="head reveal">
+        <div>
+          <span class="eyebrow">Personal coaching</span>
+          <h2>Everything you need<br>to reach the line.</h2>
+        </div>
+        <p class="lead" style="max-width:480px;margin:0">Horizon Running offers personalized training for all runners. Whether you are a new runner or have been running for years, you will be met where you are at with an eagerness to help you develop into the best runner that you can be. Personalized training for race distances of 800 meters to the marathon is offered.</p>
+      </div>
+      <div class="coaching-grid">
+        <div class="includes reveal">
+          <h3>What's included</h3>
+          <div class="inc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Individualized weekly training plan</div>
+          <div class="inc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Unlimited communication</div>
+          <div class="inc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Training adjustments</div>
+          <div class="inc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Training advice and feedback</div>
+          <div class="inc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Race advice and feedback</div>
+          <div class="inc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Strength training guidance</div>
+          <div class="inc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Injury prevention guidance</div>
+          <div class="inc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Race planning and goal setting</div>
+          <div class="inc" style="grid-column:1/-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Ongoing accountability, support, and encouragement</div>
+          <div class="distances" style="grid-column:1/-1">
+            <span>800m</span><span>Mile</span><span>5K</span><span>10K</span><span>Half Marathon</span><span>Marathon</span>
+          </div>
+        </div>
+        <div class="price reveal">
+          <span class="tag">Personal coaching</span>
+          <div class="amt">$150<small>/month</small></div>
+          <p>Personal coaching services start at $150 per month. There is a discount for former athletes Coach Stober has coached.</p>
+          <ul>
+            <li>Small roster: about 10 clients this year</li>
+            <li>Text or email any time</li>
+            <li>Phone or video calls can be scheduled</li>
+          </ul>
+          <a class="btn btn-primary" href="#contact">Start with a free consultation</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testis" id="testimonials">
+    <div class="wrap">
+      <div class="t-head reveal">
+        <div>
+          <span class="eyebrow">Testimonials</span>
+          <h2>From the athletes he's coached</h2>
+        </div>
+        <div class="t-ctrl">
+          <button class="t-btn" id="tPrev" aria-label="Previous testimonial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <button class="t-btn" id="tNext" aria-label="Next testimonial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <div class="t-track reveal" id="tTrack" tabindex="0" aria-roledescription="carousel" aria-label="Testimonials">
+          <figure class="t" role="group" aria-roledescription="slide" aria-label="1 of 12">
+            <div class="q">&ldquo;</div>
+            <blockquote>Being able to be coached by Coach Stober my five years of college running was one of the biggest blessings in my life! Not only does he want to see you succeed in your running goals, he also wants to see you be successful in your everyday life goals. If I could go back to my recruiting process I would pick Coach Stober and NGU every time!</blockquote>
+            <figcaption class="who"><div class="av">J</div><b>Jacob H.</b></figcaption>
+          </figure>
+          <figure class="t" role="group" aria-roledescription="slide" aria-label="2 of 12">
+            <div class="q">&ldquo;</div>
+            <blockquote>I had the privilege of being coached by Coach Stober during my time as a college athlete. He made a lasting impact in my running career as well as my development as a person. He showed how there is so much more to a coach than just their ability to give a workout. He cares about the well-being of the person and their development. I am so very grateful for the lessons, encouragement, and experiences he provided. The things I learned from him continue to impact me today.</blockquote>
+            <figcaption class="who"><div class="av">R</div><b>Riley J.</b></figcaption>
+          </figure>
+          <figure class="t" role="group" aria-roledescription="slide" aria-label="3 of 12">
+            <div class="q">&ldquo;</div>
+            <blockquote>Working with Coach Stober is great! One thing that I really appreciated is how personal he is with his athletes. He was also willing to really listen and care about me, and then adjust training and recovery based on my individual feedback. He is a calm and steady presence, ready to celebrate wins and encourage through any losses. His expertise in coaching both the physical and mental sides of running is rare, and makes him a really amazing coach!</blockquote>
+            <figcaption class="who"><div class="av">R</div><b>Riley S.</b></figcaption>
+          </figure>
+          <figure class="t" role="group" aria-roledescription="slide" aria-label="4 of 12">
+            <div class="q">&ldquo;</div>
+            <blockquote>Coach Stober's expertise will provide you with the outside perspective that can take you to the next level. He is gifted in taking a broad goal and narrowing it with proper milestones to lay out a plan with specific targets. He has the ability to adapt to the individual and understands one training model does not fit all runners. He is genuinely invested in personalized development. Coach Stober goes above and beyond because he cares about his athletes. He looks to build a relationship with his runners through a professional support system that prioritizes his runners' health and allows them to feel comfortable communicating openly. I have never had a mentor like Coach Stober that values long-term health over short-term performance. He emphasizes rest and recovery and implements smart load management. He challenges you and bridges the gap between your current level and where you want to be.</blockquote>
+            <figcaption class="who"><div class="av">A</div><b>Amir M.</b></figcaption>
+          </figure>
+          <figure class="t" role="group" aria-roledescription="slide" aria-label="5 of 12">
+            <div class="q">&ldquo;</div>
+            <blockquote>Coach Stober is a wonderful coach who truly listens to and understands his athletes' needs. When I was going through a health issue, he worked with me to adjust my workouts and make sure I was still set up for success. His willingness to listen, adapt, and support me made such a difference. I wouldn't have achieved my new PRs without his guidance and support.</blockquote>
+            <figcaption class="who"><div class="av">K</div><b>Kylie F.</b></figcaption>
+          </figure>
+          <figure class="t" role="group" aria-roledescription="slide" aria-label="6 of 12">
+            <div class="q">&ldquo;</div>
+            <blockquote>Coach Stober and I came together at the right time, and his training was exactly what I needed. He was attentive to details, including our form, diet, strength, and mobility. He was great at taking feedback. He wants to hear from his athletes, what's working and what's not, to best customize your training for your success and making proper adjustments. He cares for his athletes, wanting to see genuine growth and progression. He also pushed my 'why' behind running, demanding consistency and commitment throughout my running career, my training, as well as my life after collegiate competition.</blockquote>
+            <figcaption class="who"><div class="av">H</div><b>Hayden G.</b></figcaption>
+          </figure>
+          <figure class="t" role="group" aria-roledescription="slide" aria-label="7 of 12">
+            <div class="q">&ldquo;</div>
+            <blockquote>I couldn't have asked for a better coach for my college career than Coach Cam. He always pushed me when I needed to be, but was also the most understanding and supportive when I was struggling. Through all the ups and downs of my college career, Coach Cam was the rock I needed to push through and be successful in the end. He is the best coach I know and I wouldn't be where I am today without him!</blockquote>
+            <figcaption class="who"><div class="av">K</div><b>Kacey M.</b></figcaption>
+          </figure>
+          <figure class="t" role="group" aria-roledescription="slide" aria-label="8 of 12">
+            <div class="q">&ldquo;</div>
+            <blockquote>Running for Coach Stober helped me grow tremendously as an athlete and student. His structured, demanding seasonal training pushed me to set new PRs in my events and reach personal goals. He also helped me build discipline in my personal life and manage my time well. Most importantly, he helped me grow in my faith, encouraging me to put Christ first and to run for God's glory, both on and off the track.</blockquote>
+            <figcaption class="who"><div class="av">T</div><b>Tommy P.</b></figcaption>
+          </figure>
+          <figure class="t" role="group" aria-roledescription="slide" aria-label="9 of 12">
+            <div class="q">&ldquo;</div>
+            <blockquote>Coach Stober was much more than just a coach to me. Throughout my four years of collegiate running he always believed in me, and worked with me throughout all of my struggles and hardships. Not only did he help me reach athletic potential I never would have believed I had, but he also cared deeply about me as a person, and helped me grow in my life off the track as well.</blockquote>
+            <figcaption class="who"><div class="av">C</div><b>Christiana I.</b></figcaption>
+          </figure>
+          <figure class="t" role="group" aria-roledescription="slide" aria-label="10 of 12">
+            <div class="q">&ldquo;</div>
+            <blockquote>Coach Stober is an irreplaceable coach and person. During my time training under him, it was a lot more than just showing up for practice and going through the motions. He was an important person in my life. We celebrated my best moments and he sat with me when I was at my lows. But either way he kept me focused and moving on to the next step. I could go on forever, but ultimately there is no other coach than Coach Stober.</blockquote>
+            <figcaption class="who"><div class="av">V</div><b>Victor S.</b></figcaption>
+          </figure>
+          <figure class="t" role="group" aria-roledescription="slide" aria-label="11 of 12">
+            <div class="q">&ldquo;</div>
+            <blockquote>I loved training with Coach Cam! I grew a lot in my confidence as a runner and learned to trust the process and my ability to perform well. I was always pushed to do my best and held to a high standard but also knew that Coach had my back! I especially loved the way he cared for me as a person, not just a runner. So I felt I could trust him to lead me well! It was such a great experience!</blockquote>
+            <figcaption class="who"><div class="av">E</div><b>Ellie T.</b></figcaption>
+          </figure>
+          <figure class="t" role="group" aria-roledescription="slide" aria-label="12 of 12">
+            <div class="q">&ldquo;</div>
+            <blockquote>Coach Stober was one of the best coaches I have ever had! He took a chance on me after being injured for two years and taught me how to find the joy and ability to push myself in running! After never touching my high school personal bests for years, he coached me to not only break those personal bests, but also grew my confidence to be a better runner, teammate, and use my gift for the Lord!</blockquote>
+            <figcaption class="who"><div class="av">C</div><b>Cecily A.</b></figcaption>
+          </figure>
+      </div>
+      <div class="t-dots" id="tDots" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap faq-grid">
+      <div class="reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2>Questions, answered.</h2>
+        <p class="lead" style="margin-top:20px">Don't see yours? Email <a href="mailto:horizonrunningcoach@gmail.com" style="color:var(--sun-3);font-weight:600">horizonrunningcoach@gmail.com</a>.</p>
+      </div>
+      <div class="reveal">
+        <details open>
+          <summary>Who is Horizon Running for?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <p>Horizon Running is for anybody that is committed to developing as a runner and that has a coachable attitude. I am hesitant to work with younger runners that are members of a team (middle school, high school, or college), simply because most teams already have a coach in place and I believe in all runners on a team doing what their coach prescribes for them. If there is a unique situation where a younger runner is on a team but doesn't have a coach, I would be open to having a conversation.</p>
+        </details>
+        <details>
+          <summary>What's the cost?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <p>Personal coaching services start at $150 per month. There is a discount for former athletes that I have coached.</p>
+        </details>
+        <details>
+          <summary>How many clients do you have?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <p>I plan to keep my number of clients small initially. Probably no more than 10 clients for this first year.</p>
+        </details>
+        <details>
+          <summary>How does communication work?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <p>Clients will be able to contact me via text or email at any time. Phone calls or video calls can be scheduled as well.</p>
+        </details>
+        <details>
+          <summary>How do I schedule a free consultation?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <p>Email Coach Stober at <a href="mailto:horizonrunningcoach@gmail.com?subject=Free%20consultation">horizonrunningcoach@gmail.com</a> to schedule a free consultation.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" id="contact">
+    <div class="wrap reveal">
+      <span class="eyebrow" style="color:var(--sun-1)">Free consultation</span>
+      <h2>Where's your horizon?</h2>
+      <p>Tell Coach Stober about your running and what you want to chase next. No matter where you are in your running journey, there's a plan for you.</p>
+      <a class="btn btn-primary" href="mailto:horizonrunningcoach@gmail.com?subject=Free%20consultation%20request&body=Hi%20Coach%20Stober%2C%0A%0AMy%20running%20background%3A%0AMy%20goal%20race%20or%20goal%3A%0AHow%20many%20days%20a%20week%20I%20can%20train%3A%0A%0AThanks!">Email to book your consultation
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <span class="mail">horizonrunningcoach@gmail.com</span>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="#top"><img src="img/emblem.jpg" alt="" style="width:36px;height:36px"><span style="font-size:20px">Horizon <b>Running</b></span></a>
+    <nav><a href="#top">Home</a><a href="#coach">Coach Cameron Stober</a><a href="#champions">Champions</a><a href="#coaching">Personal Coaching</a><a href="#testimonials">Testimonials</a><a href="#faq">FAQs</a><a href="mailto:horizonrunningcoach@gmail.com">Contact</a></nav>
+    <span>&copy; <span id="yr">2026</span> Horizon Running Personal Coaching</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  try{
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }), {threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  }catch(e){ document.querySelectorAll('.reveal').forEach(el => el.classList.add('in')); }
+  {
+    const track=document.getElementById('tTrack'), dots=document.getElementById('tDots');
+    const cards=[...track.children];
+    const perView=()=>Math.max(1,Math.round(track.clientWidth/cards[0].getBoundingClientRect().width));
+    const pages=()=>Math.ceil(cards.length/perView());
+    const cur=()=>{if(track.scrollLeft+track.clientWidth>=track.scrollWidth-4)return pages()-1;const w=cards[0].getBoundingClientRect().width+parseFloat(getComputedStyle(track).columnGap||0);return Math.round(track.scrollLeft/(w*perView()));};
+    const go=p=>{const n=pages();p=(p+n)%n;target=p;mark(p);const left=cards[Math.min(p*perView(),cards.length-1)].offsetLeft-cards[0].offsetLeft;track.scrollTo({left,behavior:'smooth'});};
+    const drawDots=()=>{dots.innerHTML=Array.from({length:pages()},(_, i)=>'<button tabindex="-1"></button>').join('');[...dots.children].forEach((b,i)=>b.onclick=()=>{go(i);hold();});mark();};
+    let target=null;
+    const mark=(force)=>{const c=Number.isInteger(force)?force:cur();[...dots.children].forEach((b,i)=>b.classList.toggle('on',i===c));};
+    let timer, paused=false, idleUntil=0;
+    const hold=()=>{idleUntil=Date.now()+15000;};
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.getElementById('tPrev').onclick=()=>{go(cur()-1);hold();};
+    document.getElementById('tNext').onclick=()=>{go(cur()+1);hold();};
+    track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1);hold();} if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1);hold();}});
+    track.addEventListener('scroll',()=>{clearTimeout(track._t);track._t=setTimeout(()=>{if(target===null)mark();},150);});
+    track.addEventListener('scrollend',()=>{target=null;mark();});
+    ['pointerdown','wheel','touchstart'].forEach(ev=>track.addEventListener(ev,()=>{target=null;},{passive:true}));
+    ['mouseenter','focusin','touchstart'].forEach(ev=>track.addEventListener(ev,()=>{paused=true;hold();},{passive:true}));
+    ['mouseleave','focusout'].forEach(ev=>track.addEventListener(ev,()=>{paused=false;}));
+    let vis=false; new IntersectionObserver(es=>{vis=es[0].isIntersecting;}).observe(track);
+    if(!reduce) timer=setInterval(()=>{if(vis&&!paused&&Date.now()>idleUntil&&!document.hidden) go(cur()+1);},8000);
+    const ro=new ResizeObserver(drawDots); ro.observe(track);
+  }
+</script>
+</body>
+</html>
